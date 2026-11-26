@@ -1,0 +1,75 @@
+/* Thanh cuộn gradient xanh dương pastel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7dd3fc, #60a5fa);
+  border-radius: 9999px;
+}
+
+/* Lưới nền mờ trang trí */
+.hero-grid {
+  background-image: 
+    linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .hero-grid {
+  background-image: 
+    linear-gradient(to right, rgba(125, 211, 252, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(125, 211, 252, 0.05) 1px, transparent 1px);
+}
+
+/* Hiệu ứng chuyển động nhẹ cho các khối màu nền */
+@keyframes floatSlow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -25px) scale(1.06); }
+}
+
+.blob-float-1 { animation: floatSlow 9s ease-in-out infinite; }
+.blob-float-2 { animation: floatSlow 12s ease-in-out infinite reverse; }
+.blob-float-3 { animation: floatSlow 11s ease-in-out infinite 2s; }
+
+/* Hiệu ứng xuất hiện thẻ hoạt động */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.timeline-item-animate {
+  animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Họa tiết khung ảnh Placeholder xanh dương pastel */
+.placeholder-vibrant {
+  background: linear-gradient(135deg, rgba(125, 211, 252, 0.14), rgba(147, 197, 253, 0.14), rgba(165, 243, 252, 0.16));
+}
+
+.dark .placeholder-vibrant {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(96, 165, 250, 0.12), rgba(34, 211, 238, 0.12));
+}
+
+/* Họa tiết khung Poster dọc (tỷ lệ A3/A4) tone pastel blue */
+.poster-frame-bg {
+  background: radial-gradient(circle at top right, rgba(125, 211, 252, 0.28), transparent 60%),
+              radial-gradient(circle at bottom left, rgba(165, 243, 252, 0.28), transparent 60%),
+              linear-gradient(180deg, rgba(147, 197, 253, 0.15), rgba(186, 230, 253, 0.15));
+}
+
+.dark .poster-frame-bg {
+  background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.22), transparent 60%),
+              radial-gradient(circle at bottom left, rgba(34, 211, 238, 0.18), transparent 60%),
+              linear-gradient(180deg, rgba(59, 130, 246, 0.14), rgba(14, 165, 233, 0.12));
+}
