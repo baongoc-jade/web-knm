@@ -7,15 +7,19 @@
   <link rel="stylesheet" href="main.css" />
 </head>
 <body>
+  <!-- Thanh tiến trình cuộn trang -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <div class="container">
     <!-- TIÊU ĐỀ CHÍNH PHÍA TRÊN CÙNG -->
     <header class="page-header">
+      <div class="header-glow"></div>
       <h1 class="main-heading">NHÓM 2 – KỸ NĂNG MỀM</h1>
       <p class="main-subheading">Dự án phim ngắn tâm lý học đường: The Power of the Mind - Discover It</p>
     </header>
 
     <!-- PHẦN TRÊN: Thông tin chung của nhóm (Ảnh to bên trên, chữ bên dưới) -->
-    <section class="group-overview">
+    <section class="group-overview reveal">
       <h2>THÔNG TIN CHUNG CỦA NHÓM</h2>
       <div class="group-overview-stack">
         <div class="group-photo-wrapper">
@@ -43,21 +47,23 @@
     </section>
 
     <!-- PHẦN: Logo & Bản thiết kế thẻ đeo của nhóm -->
-    <section class="branding-section">
+    <section class="branding-section reveal">
       <h2>LOGO &amp; BẢN THIẾT KẾ THẺ ĐEO CỦA NHÓM</h2>
       <div class="branding-grid">
-        <div class="branding-card">
+        <div class="branding-card zoomable-card" data-title="LOGO NHÓM" data-img="logo.png">
           <h3>LOGO NHÓM</h3>
           <div class="branding-img-wrapper logo-wrapper">
             <img src="logo.png" alt="Logo của nhóm" />
+            <span class="zoom-hint">Bấm để phóng to</span>
           </div>
           <p class="branding-caption">Biểu tượng nhận diện chính thức của nhóm thực hiện dự án.</p>
         </div>
 
-        <div class="branding-card">
+        <div class="branding-card zoomable-card" data-title="BẢN THIẾT KẾ THẺ ĐEO" data-img="badge.jpg">
           <h3>BẢN THIẾT KẾ THẺ ĐEO</h3>
           <div class="branding-img-wrapper badge-wrapper">
             <img src="badge.jpg" alt="Bản thiết kế thẻ đeo của nhóm" />
+            <span class="zoom-hint">Bấm để phóng to</span>
           </div>
           <p class="branding-caption">Mẫu thẻ đeo thành viên dùng trong quá trình quay dựng và thuyết trình.</p>
         </div>
@@ -65,13 +71,15 @@
     </section>
 
     <!-- Khu vực thông tin phim -->
-    <section class="movie-top">
+    <section class="movie-top reveal">
       <!-- Cột trái: Poster + nút XEM PHIM -->
       <div class="poster-col">
         <div class="poster-wrapper">
           <img src="poster.jpg" alt="The Power of the Mind - Discover It" />
         </div>
-        <button class="btn-watch" id="watchBtn" type="button">XEM PHIM</button>
+        <button class="btn-watch" id="watchBtn" type="button">
+          <span>▶ XEM PHIM</span>
+        </button>
       </div>
 
       <!-- Cột phải: Tiêu đề, Thông tin chi tiết -->
@@ -125,7 +133,7 @@
     </section>
 
     <!-- Phần nội dung phim -->
-    <section class="description-box">
+    <section class="description-box reveal">
       <h2>NỘI DUNG PHIM THE POWER OF THE MIND - DISCOVER IT</h2>
       <p>
         Đôi khi, rào cản lớn nhất ngăn chúng ta tiến về phía trước không phải là thế giới bên ngoài, mà chính là những giới hạn do tâm trí tạo nên.
@@ -135,7 +143,7 @@
     </section>
 
     <!-- Phần giới thiệu 6 thành viên nhóm -->
-    <section class="team-section">
+    <section class="team-section reveal">
       <h2>GIỚI THIỆU THÀNH VIÊN NHÓM</h2>
       <div class="team-grid">
         <div class="member-card" data-member="0">
@@ -154,7 +162,7 @@
           </div>
           <h3 class="member-name">Trương Quốc Đạt</h3>
           <p class="member-id">MSSV: 26127075</p>
-          <span class="member-role">Nhóm trưởng</span>
+          <span class="member-role role-leader">Nhóm trưởng</span>
           <button class="member-detail-btn" type="button">Xem chi tiết</button>
         </div>
 
@@ -201,9 +209,12 @@
     </section>
   </div>
 
+  <!-- Nút lên đầu trang -->
+  <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Lên đầu trang">↑</button>
+
   <!-- Modal phát video khi bấm XEM PHIM -->
   <div class="video-modal" id="videoModal">
-    <div class="video-modal-content">
+    <div class="video-modal-content modal-anim">
       <div class="video-modal-header">
         <span>THE POWER OF THE MIND - DISCOVER IT</span>
         <button class="close-btn" id="closeModalBtn" type="button" aria-label="Đóng">&times;</button>
@@ -219,7 +230,7 @@
 
   <!-- Modal trang thông tin chi tiết từng thành viên -->
   <div class="video-modal" id="memberModal">
-    <div class="member-modal-content">
+    <div class="member-modal-content modal-anim">
       <div class="video-modal-header">
         <span>THÔNG TIN CHI TIẾT THÀNH VIÊN</span>
         <button class="close-btn" id="closeMemberBtn" type="button" aria-label="Đóng">&times;</button>
@@ -236,6 +247,19 @@
           <p class="detail-line"><strong>Giới thiệu:</strong> <span id="detailBio"></span></p>
           <p class="detail-line"><strong>Sở trường:</strong> <span id="detailStrength"></span></p>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal phóng to ảnh Logo / Thẻ đeo -->
+  <div class="video-modal" id="imageModal">
+    <div class="image-modal-content modal-anim">
+      <div class="video-modal-header">
+        <span id="imageModalTitle">XEM ẢNH</span>
+        <button class="close-btn" id="closeImageBtn" type="button" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="image-modal-body">
+        <img id="imageModalSrc" src="" alt="Ảnh phóng to" />
       </div>
     </div>
   </div>

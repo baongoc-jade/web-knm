@@ -27,16 +27,16 @@ const membersData = [
     id: '26127008',
     role: 'Thành viên',
     photo: 'member1.jpg',
-    task: 'Thiết kế logo, thẻ đeo, poster.',
+    task: 'Thiết kế logo, thẻ đeo, poster, viết nhật ký quay phim.',
     bio: 'Thích màu xanh da trời.',
-    strength: 'chơi bóng chuyền, chơi ở vị trí libero và chuyền hai.'
+    strength: 'Chơi bóng chuyền, chơi ở vị trí libero và chuyền hai.'
   },
   {
     name: 'Trương Quốc Đạt',
     id: '26127075',
     role: 'Nhóm trưởng',
     photo: 'member2.jpg',
-    task: 'Phân công công việc và kiểm tra tổng thể.',
+    task: 'Diễn viên, phân công công việc.',
     bio: 'Thích lập trình web và quay dựng phim ngắn học đường.',
     strength: 'Quản lý tiến độ, lập trình web và diễn xuất.'
   },
@@ -45,7 +45,7 @@ const membersData = [
     id: '26127165',
     role: 'Thành viên',
     photo: 'member3.jpg',
-    task: 'Diễn viên chính.',
+    task: 'Diễn viên chính, viết biên bản.',
     bio: 'Cập nhật phần giới thiệu ngắn.',
     strength: 'Đang cập nhật...'
   },
@@ -63,9 +63,9 @@ const membersData = [
     id: '26127313',
     role: 'Thành viên',
     photo: 'member5.jpg',
-    task: 'Diễn viên, thiết kế web.',
+    task: 'Diễn viên, thiết kế web, kiểm tra tổng thể.',
     bio: 'Thích màu hồng.',
-    strength: 'chơi cầu lông.'
+    strength: 'Chơi cầu lông và cờ tướng.'
   },
   {
     name: 'Nguyễn Quang Phú',
@@ -116,10 +116,71 @@ memberModal.addEventListener('click', (e) => {
   if (e.target === memberModal) closeMemberModal();
 });
 
-// Đóng modal bằng phím Esc
+// Phóng to ảnh Logo / Thẻ đeo
+const imageModal = document.getElementById('imageModal');
+const closeImageBtn = document.getElementById('closeImageBtn');
+const imageModalTitle = document.getElementById('imageModalTitle');
+const imageModalSrc = document.getElementById('imageModalSrc');
+
+document.querySelectorAll('.zoomable-card').forEach((card) => {
+  card.addEventListener('click', () => {
+    imageModalTitle.textContent = card.dataset.title || 'XEM ẢNH';
+    imageModalSrc.src = card.dataset.img;
+    imageModal.classList.add('open');
+  });
+});
+
+function closeImageModal() {
+  imageModal.classList.remove('open');
+}
+
+closeImageBtn.addEventListener('click', closeImageModal);
+imageModal.addEventListener('click', (e) => {
+  if (e.target === imageModal) closeImageModal();
+});
+
+// Đóng tất cả modal bằng phím Esc
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (videoModal.classList.contains('open')) closeVideoModal();
     if (memberModal.classList.contains('open')) closeMemberModal();
+    if (imageModal.classList.contains('open')) closeImageModal();
   }
+});
+
+// Hiệu ứng hiện dần khi cuộn trang (Scroll Reveal)
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+
+revealElements.forEach((el) => revealObserver.observe(el));
+
+// Thanh tiến trình cuộn & nút Lên đầu trang
+const scrollProgress = document.getElementById('scrollProgress');
+const backToTopBtn = document.getElementById('backToTopBtn');
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  scrollProgress.style.width = `${percent}%`;
+
+  if (scrollTop > 320) {
+    backToTopBtn.classList.add('show');
+  } else {
+    backToTopBtn.classList.remove('show');
+  }
+});
+
+backToTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
