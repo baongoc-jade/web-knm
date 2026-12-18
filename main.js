@@ -29,7 +29,7 @@ const membersData = [
     id: '26127008',
     role: 'Thành viên',
     photo: 'member1.jpg',
-    task: 'Thiết kế logo, thẻ đeo, poster, viết nhật ký quay phim.',
+    task: 'Thiết kế logo, thẻ đeo, poster, viết nhật ký quay phim, viết kịch bản.',
     bio: 'Thích màu xanh da trời.',
     strength: 'Chơi bóng chuyền, chơi ở vị trí libero và chuyền hai.'
   },
@@ -38,7 +38,7 @@ const membersData = [
     id: '26127075',
     role: 'Nhóm trưởng',
     photo: 'member2.jpg',
-    task: 'Diễn viên, phân công công việc.',
+    task: 'Diễn viên, phân công công việc, chỉnh sửa kịch bản.',
     bio: 'Thích chơi thể thao.',
     strength: 'Code C++.'
   },
@@ -65,7 +65,7 @@ const membersData = [
     id: '26127313',
     role: 'Thành viên',
     photo: 'member5.jpg',
-    task: 'Diễn viên, thiết kế web, kiểm tra tổng thể.',
+    task: 'Diễn viên, thiết kế web, kiểm tra tổng thể, viết kịch bản.',
     bio: 'Thích màu hồng.',
     strength: 'Chơi cầu lông và cờ tướng.'
   },
