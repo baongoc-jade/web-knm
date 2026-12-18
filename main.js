@@ -3,16 +3,18 @@ const videoModal = document.getElementById('videoModal');
 const closeModalBtn = document.getElementById('closeModalBtn');
 const moviePlayer = document.getElementById('moviePlayer');
 
-// Mở trình phát video khi bấm XEM PHIM
+// Mở trình phát video YouTube khi bấm XEM PHIM
 watchBtn.addEventListener('click', () => {
+  if (moviePlayer.dataset.src) {
+    moviePlayer.src = moviePlayer.dataset.src;
+  }
   videoModal.classList.add('open');
-  moviePlayer.play().catch(() => {});
 });
 
-// Đóng trình phát video
+// Đóng trình phát video và tắt tiếng
 function closeVideoModal() {
   videoModal.classList.remove('open');
-  moviePlayer.pause();
+  moviePlayer.src = '';
 }
 
 closeModalBtn.addEventListener('click', closeVideoModal);
@@ -37,8 +39,8 @@ const membersData = [
     role: 'Nhóm trưởng',
     photo: 'member2.jpg',
     task: 'Diễn viên, phân công công việc.',
-    bio: 'Thích lập trình web và quay dựng phim ngắn học đường.',
-    strength: 'Quản lý tiến độ, lập trình web và diễn xuất.'
+    bio: 'Thích chơi thể thao.',
+    strength: 'Code C++.'
   },
   {
     name: 'Dương Đình Huy',
@@ -46,8 +48,8 @@ const membersData = [
     role: 'Thành viên',
     photo: 'member3.jpg',
     task: 'Diễn viên chính, viết biên bản.',
-    bio: 'Cập nhật phần giới thiệu ngắn.',
-    strength: 'Đang cập nhật...'
+    bio: 'Thích ngủ.',
+    strength: 'Ăn.'
   },
   {
     name: 'Nguyễn Nhựt Nam',
